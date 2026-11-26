@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Installation & Commissioning Schedule — December 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        /* Subtle custom scrollbar for timeline container */
+        .gantt-scroll::-webkit-scrollbar {
+            height: 8px;
+        }
+        .gantt-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 9999px;
+        }
+        .gantt-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        .gantt-scroll::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: #ffffff !important;
+            }
+            .gantt-scroll {
+                overflow: visible !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Main Container -->
+    <div class="max-w-[1600px] mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+        <!-- Header Card -->
+        <header class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 sm:p-6 mb-5">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold tracking-wide uppercase mb-2">
+                        <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                        December 2026 Shutdown Schedule
+                    </div>
+                    <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                        Robot Cell Installation &amp; Commissioning Plan
+                    </h1>
+                    <p class="text-sm text-slate-500 mt-1">
+                        19–27 December 2026 &bull; Working window 08:00–22:00 (2-hour grid intervals)
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2.5 no-print">
+                    <button id="btnDownloadPng" type="button"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 active:scale-[0.99] text-white text-sm font-medium shadow-sm transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+                        </svg>
+                        Download PNG Graphic
+                    </button>
+                    <button id="btnPrint" type="button"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-sm font-medium shadow-sm transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+                        </svg>
+                        Print / PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- KPI Summary Strip -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-5 pt-5 border-t border-slate-100">
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                    <div class="text-xs font-medium text-slate-500">Total Activities</div>
+                    <div class="text-xl font-bold text-slate-900 mt-0.5" id="kpiTotalTasks">21</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">19 scheduled &bull; 2 unscheduled</div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                    <div class="text-xs font-medium text-slate-500">Active Window</div>
+                    <div class="text-xl font-bold text-slate-900 mt-0.5">9 Days</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Sat 19 Dec – Sun 27 Dec</div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                    <div class="text-xs font-medium text-slate-500">Peak Concurrent Crew</div>
+                    <div class="text-xl font-bold text-indigo-600 mt-0.5" id="kpiPeakCrew">—</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5" id="kpiPeakTime">—</div>
+                </div>
+                <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-100">
+                    <div class="text-xs font-medium text-slate-500">Scheduled Effort</div>
+                    <div class="text-xl font-bold text-slate-900 mt-0.5" id="kpiManHours">—</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5">Total scheduled person-hours</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Trade Filter & Legend Bar -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/80 px-4 py-3 mb-5 flex flex-wrap items-center gap-2 no-print">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1">Filter by Trade:</span>
+            <div id="tradeFilters" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <!-- Status Toast (replaces alert) -->
+        <div id="statusToast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span id="statusToastMsg">Export complete</span>
+        </div>
+
+        <!-- Interactive Tooltip -->
+        <div id="ganttTooltip"
+            class="pointer-events-none fixed z-50 hidden max-w-xs bg-slate-900/95 backdrop-blur text-white rounded-xl shadow-xl px-3.5 py-2.5 text-xs border border-slate-700/80">
+            <div id="ttTitle" class="font-semibold text-white leading-snug mb-1"></div>
+            <div id="ttMeta" class="text-slate-300 space-y-0.5"></div>
+        </div>
+
+        <!-- Gantt Chart Card -->
+        <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="gantt-scroll overflow-x-auto">
+                <div id="ganttContainer" class="min-w-[1180px]">
+                    <!-- Dynamically populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footnote -->
+        <footer class="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs text-slate-400 px-1">
+            <div>Hover over any schedule bar or manpower column for exact hours and staffing details.</div>
+            <div>Trades: P/R (PLC/Robot), E/M (Electrical/Mechanical), M (Mechanical), M/F (Mech/Fitter), E (Electrical), PLC, Robot, ALL.</div>
+        </footer>
+    </div>
+
+    <script>
+        /**
+         * =====================================================================
+         * SCHEDULE DATA & CONFIGURATION
+         * =====================================================================
+         * All 21 activities from the December 2026 schedule.
+         * Days: 19..27 Dec 2026. Daily window: 08:00–22:00 (14 hrs = 7 x 2-hr slots).
+         */
+        const DAYS = [
+            { date: 19, label: '19 Dec', dow: 'Sat' },
+            { date: 20, label: '20 Dec', dow: 'Sun' },
+            { date: 21, label: '21 Dec', dow: 'Mon' },
+            { date: 22, label: '22 Dec', dow: 'Tue' },
+            { date: 23, label: '23 Dec', dow: 'Wed' },
+            { date: 24, label: '24 Dec', dow: 'Thu' },
+            { date: 25, label: '25 Dec', dow: 'Fri' },
+            { date: 26, label: '26 Dec', dow: 'Sat' },
+            { date: 27, label: '27 Dec', dow: 'Sun' }
+        ];
+
+        const DAY_START_HOUR = 8;
+        const DAY_END_HOUR = 22;
+        const HOURS_PER_DAY = DAY_END_HOUR - DAY_START_HOUR; // 14
+        const SLOT_HOURS = 2;
+        const SLOTS_PER_DAY = HOURS_PER_DAY / SLOT_HOURS;    // 7
+        const TOTAL_SLOTS = DAYS.length * SLOTS_PER_DAY;     // 63
+
+        /**
+         * Color palette per trade discipline for bars, badges, legend, and PNG export
+         */
+        const TRADE_STYLES = {
+            'P/R':       { bg: '#64748b', light: '#f1f5f9', text: '#334155', border: '#cbd5e1' },
+            'E/M':       { bg: '#0d9488', light: '#f0fdfa', text: '#115e59', border: '#99f6e4' },
+            'M':         { bg: '#d97706', light: '#fffbeb', text: '#92400e', border: '#fde68a' },
+            'M/F':       { bg: '#ea580c', light: '#fff7ed', text: '#9a3412', border: '#fed7aa' },
+            'E':         { bg: '#ca8a04', light: '#fefce8', text: '#854d0e', border: '#fef08a' },
+            'PLC':       { bg: '#2563eb', light: '#eff6ff', text: '#1e40af', border: '#bfdbfe' },
+            'Robot':     { bg: '#7c3aed', light: '#f5f3ff', text: '#5b21b6', border: '#ddd6fe' },
+            'Robot/PLC': { bg: '#4f46e5', light: '#eef2ff', text: '#3730a3', border: '#c7d2fe' },
+            'ALL':       { bg: '#059669', light: '#ecfdf5', text: '#065f46', border: '#a7f3d0' }
+        };
+
+        /**
+         * Tasks list updated for 19 Dec start, with stretched Robot/PLC fine-adjustment windows
+         * and Dry Run held on 27 Dec (12:00–20:00).
+         */
+        const TASKS = [
+            {
+                no: 1,
+                activity: 'Back up robot and PLC programs',
+                trade: 'P/R',
+                manpower: 2,
+                scheduleText: 'No time block shown',
+                blocks: []
+            },
+            {
+                no: 2,
+                activity: 'Power off',
+                trade: 'E/M',
+                manpower: 2,
+                scheduleText: '19 Dec, 08:00–10:00',
+                blocks: [{ day: 19, start: 8, end: 10 }]
+            },
+            {
+                no: 3,
+                activity: 'Marking and floor cable-tray interference check',
+                trade: 'M',
+                manpower: 4,
+                scheduleText: '19 Dec, 08:00–10:00',
+                blocks: [{ day: 19, start: 8, end: 10 }]
+            },
+            {
+                no: 4,
+                activity: 'Relocate R1 tip dresser, welding machine, HMI, air preparation unit and adhesive dispensing control cabinet',
+                trade: 'M/F',
+                manpower: 4,
+                scheduleText: '19 Dec, 08:00–12:00',
+                blocks: [{ day: 19, start: 8, end: 12 }]
+            },
+            {
+                no: 5,
+                activity: 'Remove safety fencing, wooden flooring, welding-machine cable trays and safety gates',
+                trade: 'M/F',
+                manpower: 4,
+                scheduleText: '19 Dec, 12:00–14:00',
+                blocks: [{ day: 19, start: 12, end: 14 }]
+            },
+            {
+                no: 6,
+                activity: 'Position and install new left and right part placement stands',
+                trade: 'M/F',
+                manpower: 4,
+                scheduleText: '19 Dec, 14:00–16:00',
+                blocks: [{ day: 19, start: 14, end: 16 }]
+            },
+            {
+                no: 7,
+                activity: 'Grouting for the new robot base; welding-machine control cabinet and air preparation unit',
+                trade: 'M/F',
+                manpower: 4,
+                scheduleText: '19 Dec, 14:00–22:00; 20 Dec, 08:00–14:00',
+                blocks: [
+                    { day: 19, start: 14, end: 22 },
+                    { day: 20, start: 8, end: 14 }
+                ]
+            },
+            {
+                no: 8,
+                activity: 'Install new material-rack locating mechanism',
+                trade: 'M/F',
+                manpower: 4,
+                scheduleText: '19 Dec, 18:00–22:00',
+                blocks: [{ day: 19, start: 18, end: 22 }]
+            },
+            {
+                no: 9,
+                activity: 'Install new roller shutter door and lifting door',
+                trade: 'M/F',
+                manpower: 4,
+                scheduleText: '20 Dec, 08:00–12:00',
+                blocks: [{ day: 20, start: 8, end: 12 }]
+            },
+            {
+                no: 10,
+                activity: 'Install new R4 robots',
+                trade: 'M/F',
+                manpower: 4,
+                scheduleText: '20 Dec, 14:00–16:00',
+                blocks: [{ day: 20, start: 14, end: 16 }]
+            },
+            {
+                no: 11,
+                activity: 'Install new SICK scanner',
+                trade: 'E',
+                manpower: 1,
+                scheduleText: '20 Dec, 12:00–14:00',
+                blocks: [{ day: 20, start: 12, end: 14 }]
+            },
+            {
+                no: 12,
+                activity: 'Wire new and relocated equipment',
+                trade: 'PLC',
+                manpower: 2,
+                scheduleText: '20 Dec, 12:00–16:00',
+                blocks: [{ day: 20, start: 12, end: 16 }]
+            },
+            {
+                no: 13,
+                activity: 'Power on',
+                trade: 'E',
+                manpower: 2,
+                scheduleText: '20 Dec, 16:00–18:00',
+                blocks: [{ day: 20, start: 16, end: 18 }]
+            },
+            {
+                no: 14,
+                activity: 'Reinstall cable trays and safety fencing',
+                trade: 'E/M',
+                manpower: 6,
+                scheduleText: '20 Dec, 16:00–22:00; 21 Dec, 08:00–10:00',
+                blocks: [
+                    { day: 20, start: 16, end: 22 },
+                    { day: 21, start: 8, end: 10 }
+                ]
+            },
+            {
+                no: 15,
+                activity: 'Configure communication for the new robot',
+                trade: 'Robot',
+                manpower: 1,
+                scheduleText: '21 Dec, 10:00–16:00',
+                blocks: [{ day: 21, start: 10, end: 16 }]
+            },
+            {
+                no: 16,
+                activity: 'Load robot and PLC programs',
+                trade: 'Robot/PLC',
+                manpower: 2,
+                scheduleText: '21 Dec, 10:00–12:00',
+                blocks: [{ day: 21, start: 10, end: 12 }]
+            },
+            {
+                no: 17,
+                activity: 'Robot path teaching & fine adjustments',
+                trade: 'Robot/PLC',
+                manpower: 2,
+                scheduleText: '21 Dec, 16:00–22:00; 22–24 Dec, 08:00–22:00 each day (+4h buffer)',
+                blocks: [
+                    { day: 21, start: 16, end: 22 },
+                    { day: 22, start: 8, end: 22 },
+                    { day: 23, start: 8, end: 22 },
+                    { day: 24, start: 8, end: 22 }
+                ]
+            },
+            {
+                no: 18,
+                activity: 'PLC commissioning & fine adjustments for new equipment',
+                trade: 'PLC',
+                manpower: 2,
+                scheduleText: '21 Dec, 12:00–22:00; 25 Dec, 08:00–22:00; 26 Dec, 08:00–12:00 (+4h buffer)',
+                blocks: [
+                    { day: 21, start: 12, end: 22 },
+                    { day: 25, start: 8, end: 22 },
+                    { day: 26, start: 8, end: 12 }
+                ]
+            },
+            {
+                no: 19,
+                activity: 'Robot and PLC integration, commissioning & fine adjustments',
+                trade: 'ALL',
+                manpower: 3,
+                scheduleText: '26 Dec, 12:00–22:00; 27 Dec, 08:00–12:00 (+6h buffer)',
+                blocks: [
+                    { day: 26, start: 12, end: 22 },
+                    { day: 27, start: 8, end: 12 }
+                ]
+            },
+            {
+                no: 20,
+                activity: 'Dry run',
+                trade: 'ALL',
+                manpower: 3,
+                scheduleText: '27 Dec, 12:00–20:00 (unchanged)',
+                blocks: [{ day: 27, start: 12, end: 20 }]
+            },
+            {
+                no: 21,
+                activity: 'Production line validation with parts',
+                trade: 'ALL',
+                manpower: 3,
+                scheduleText: 'No time block shown',
+                blocks: []
+            }
+        ];
+
+        // Active trade filter ('ALL_TRADES' shows everything)
+        let activeTradeFilter = 'ALL_TRADES';
+
+        /**
+         * Converts (day, hour) into a 0..56 slot index.
+         */
+        function toSlotIndex(day, hour) {
+            const dayIdx = DAYS.findIndex(d => d.date === day);
+            if (dayIdx === -1) return 0;
+            return dayIdx * SLOTS_PER_DAY + (hour - DAY_START_HOUR) / SLOT_HOURS;
+        }
+
+        /**
+         * Formats hour number as HH:00
+         */
+        function fmtHour(h) {
+            return String(h).padStart(2, '0') + ':00';
+        }
+
+        /**
+         * Computes concurrent manpower per 2-hour slot across active tasks
+         */
+        function computeManpowerProfile(tasks) {
+            const slots = Array.from({ length: TOTAL_SLOTS }, (_, idx) => {
+                const dayObj = DAYS[Math.floor(idx / SLOTS_PER_DAY)];
+                const startH = DAY_START_HOUR + (idx % SLOTS_PER_DAY) * SLOT_HOURS;
+                return {
+                    idx,
+                    day: dayObj.date,
+                    dayLabel: `${dayObj.dow} ${dayObj.label}`,
+                    startH,
+                    endH: startH + SLOT_HOURS,
+                    total: 0,
+                    activeTasks: []
+                };
+            });
+
+            tasks.forEach(task => {
+                task.blocks.forEach(b => {
+                    const s0 = toSlotIndex(b.day, b.start);
+                    const s1 = toSlotIndex(b.day, b.end);
+                    for (let i = s0; i < s1; i++) {
+                        if (slots[i]) {
+                            slots[i].total += task.manpower;
+                            slots[i].activeTasks.push(`#${task.no} (${task.manpower})`);
+                        }
+                    }
+                });
+            });
+            return slots;
+        }
+
+        /**
+         * Computes and populates KPI summary cards
+         */
+        function renderKPIs() {
+            const profile = computeManpowerProfile(TASKS);
+            let peak = 0;
+            let peakSlot = null;
+            profile.forEach(s => {
+                if (s.total > peak) {
+                    peak = s.total;
+                    peakSlot = s;
+                }
+            });
+
+            let totalPersonHours = 0;
+            TASKS.forEach(t => {
+                t.blocks.forEach(b => {
+                    totalPersonHours += (b.end - b.start) * t.manpower;
+                });
+            });
+
+            document.getElementById('kpiTotalTasks').textContent = TASKS.length;
+            document.getElementById('kpiPeakCrew').textContent = `${peak} personnel`;
+            document.getElementById('kpiPeakTime').textContent = peakSlot
+                ? `${peakSlot.dayLabel}, ${fmtHour(peakSlot.startH)}–${fmtHour(peakSlot.endH)}`
+                : '—';
+            document.getElementById('kpiManHours').textContent = `${totalPersonHours} hrs`;
+        }
+
+        /**
+         * Renders trade filter pill buttons
+         */
+        function renderTradeFilters() {
+            const container = document.getElementById('tradeFilters');
+            container.innerHTML = '';
+
+            const allBtn = document.createElement('button');
+            allBtn.type = 'button';
+            allBtn.className = `px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer border ${
+                activeTradeFilter === 'ALL_TRADES'
+                    ? 'bg-slate-900 text-white border-slate-900 shadow-sm'
+                    : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+            }`;
+            allBtn.textContent = 'All Trades (21)';
+            allBtn.addEventListener('click', () => {
+                activeTradeFilter = 'ALL_TRADES';
+                renderTradeFilters();
+                renderGantt();
+            });
+            container.appendChild(allBtn);
+
+            Object.keys(TRADE_STYLES).forEach(tradeKey => {
+                const count = TASKS.filter(t => t.trade === tradeKey).length;
+                if (!count) return;
+                const st = TRADE_STYLES[tradeKey];
+                const isActive = activeTradeFilter === tradeKey;
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = `inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer border`;
+                if (isActive) {
+                    btn.style.backgroundColor = st.bg;
+                    btn.style.color = '#ffffff';
+                    btn.style.borderColor = st.bg;
+                } else {
+                    btn.style.backgroundColor = '#ffffff';
+                    btn.style.color = '#334155';
+                    btn.style.borderColor = '#e2e8f0';
+                }
+
+                btn.innerHTML = `
+                    <span class="w-2.5 h-2.5 rounded-sm shrink-0" style="background:${isActive ? '#ffffff' : st.bg}"></span>
+                    <span>${tradeKey}</span>
+                    <span class="opacity-70">(${count})</span>
+                `;
+                btn.addEventListener('click', () => {
+                    activeTradeFilter = isActive ? 'ALL_TRADES' : tradeKey;
+                    renderTradeFilters();
+                    renderGantt();
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        /**
+         * Tooltip helpers
+         */
+        const tooltipEl = document.getElementById('ganttTooltip');
+        const ttTitleEl = document.getElementById('ttTitle');
+        const ttMetaEl = document.getElementById('ttMeta');
+
+        function showTooltip(e, title, lines) {
+            ttTitleEl.textContent = title;
+            ttMetaEl.innerHTML = lines.map(l => `<div>${l}</div>`).join('');
+            tooltipEl.classList.remove('hidden');
+            moveTooltip(e);
+        }
+
+        function moveTooltip(e) {
+            const pad = 14;
+            const rect = tooltipEl.getBoundingClientRect();
+            let x = e.clientX + pad;
+            let y = e.clientY + pad;
+            if (x + rect.width > window.innerWidth - 10) {
+                x = e.clientX - rect.width - pad;
+            }
+            if (y + rect.height > window.innerHeight - 10) {
+                y = e.clientY - rect.height - pad;
+            }
+            tooltipEl.style.left = `${Math.max(8, x)}px`;
+            tooltipEl.style.top = `${Math.max(8, y)}px`;
+        }
+
+        function hideTooltip() {
+            tooltipEl.classList.add('hidden');
+        }
+
+        /**
+         * Renders the interactive HTML Gantt chart + manpower histogram
+         */
+        function renderGantt() {
+            const container = document.getElementById('ganttContainer');
+            const visibleTasks = activeTradeFilter === 'ALL_TRADES'
+                ? TASKS
+                : TASKS.filter(t => t.trade === activeTradeFilter);
+
+            const manpowerProfile = computeManpowerProfile(visibleTasks);
+            const maxCrew = Math.max(1, ...manpowerProfile.map(s => s.total));
+
+            // Left column fixed width + flexible timeline
+            const LEFT_COLS_CLASS = 'w-[410px] shrink-0 sticky left-0 z-20 bg-white border-r border-slate-200 flex items-stretch';
+
+            let html = '';
+
+            // --- HEADER ROW 1: Column Labels & Days ---
+            html += `
+                <div class="flex border-b border-slate-200 bg-slate-50/90 sticky top-0 z-30">
+                    <div class="w-[410px] shrink-0 sticky left-0 z-30 bg-slate-100/95 border-r border-slate-200 flex items-center text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        <div class="w-9 text-center py-3 border-r border-slate-200/70">#</div>
+                        <div class="flex-1 px-3 py-3 border-r border-slate-200/70">Activity</div>
+                        <div class="w-[74px] text-center py-3 border-r border-slate-200/70">Trade</div>
+                        <div class="w-12 text-center py-3">Crew</div>
+                    </div>
+                    <div class="flex-1 flex flex-col">
+                        <!-- Days Row -->
+                        <div class="grid border-b border-slate-200" style="grid-template-columns: repeat(${DAYS.length}, minmax(0, 1fr));">
+                            ${DAYS.map((d, idx) => `
+                                <div class="text-center py-2 px-1 ${idx < DAYS.length - 1 ? 'border-r border-slate-200' : ''} ${d.dow === 'Sun' || d.dow === 'Sat' ? 'bg-indigo-50/50' : 'bg-slate-50'}">
+                                    <div class="text-[11px] font-bold text-slate-800">${d.label}</div>
+                                    <div class="text-[10px] font-medium ${d.dow === 'Sun' || d.dow === 'Sat' ? 'text-indigo-600' : 'text-slate-400'}">${d.dow}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <!-- 2-Hour Sub-Ticks Row -->
+                        <div class="grid" style="grid-template-columns: repeat(${TOTAL_SLOTS}, minmax(0, 1fr));">
+                            ${Array.from({ length: TOTAL_SLOTS }, (_, idx) => {
+                                const h = DAY_START_HOUR + (idx % SLOTS_PER_DAY) * SLOT_HOURS;
+                                const isDayEnd = (idx + 1) % SLOTS_PER_DAY === 0 && idx < TOTAL_SLOTS - 1;
+                                const showLabel = h === 8 || h === 14 || h === 20;
+                                return `
+                                    <div class="text-[9px] text-center py-1 text-slate-400 font-medium select-none ${isDayEnd ? 'border-r border-slate-200' : 'border-r border-slate-100'}">
+                                        ${showLabel ? String(h).padStart(2, '0') : '&nbsp;'}
+                                    </div>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // --- TASK ROWS ---
+            visibleTasks.forEach((task, rowIdx) => {
+                const st = TRADE_STYLES[task.trade] || TRADE_STYLES['P/R'];
+                const rowBg = rowIdx % 2 === 0 ? 'bg-white' : 'bg-slate-50/50';
+                const totalHrs = task.blocks.reduce((acc, b) => acc + (b.end - b.start), 0);
+
+                // Background gridlines for the timeline cell
+                const gridBg = Array.from({ length: TOTAL_SLOTS }, (_, idx) => {
+                    const dayIdx = Math.floor(idx / SLOTS_PER_DAY);
+                    const isWeekend = DAYS[dayIdx].dow === 'Sun' || DAYS[dayIdx].dow === 'Sat';
+                    const isDayEnd = (idx + 1) % SLOTS_PER_DAY === 0 && idx < TOTAL_SLOTS - 1;
+                    return `<div class="h-full ${isWeekend ? 'bg-indigo-50/20' : ''} ${isDayEnd ? 'border-r border-slate-200/90' : 'border-r border-slate-100/80'}"></div>`;
+                }).join('');
+
+                // Task bars
+                let barsHtml = '';
+                if (task.blocks.length === 0) {
+                    barsHtml = `
+                        <div class="absolute inset-y-1.5 inset-x-3 rounded-lg border border-dashed border-slate-300 bg-slate-100/70 flex items-center justify-center">
+                            <span class="text-[11px] font-medium text-slate-500 tracking-wide">
+                                No time block shown (TBD / Unscheduled)
+                            </span>
+                        </div>
+                    `;
+                } else {
+                    barsHtml = task.blocks.map((b, bIdx) => {
+                        const startSlot = toSlotIndex(b.day, b.start);
+                        const endSlot = toSlotIndex(b.day, b.end);
+                        const leftPct = (startSlot / TOTAL_SLOTS) * 100;
+                        const widthPct = ((endSlot - startSlot) / TOTAL_SLOTS) * 100;
+                        const dur = b.end - b.start;
+                        const showDurationInside = dur >= 4;
+
+                        return `
+                            <div class="gantt-bar absolute top-1.5 bottom-1.5 rounded-md shadow-sm cursor-pointer transition-transform hover:scale-y-110 hover:brightness-105 flex items-center justify-center overflow-hidden px-1"
+                                style="left: calc(${leftPct}% + 1px); width: calc(${widthPct}% - 2px); background-color: ${st.bg};"
+                                data-task-no="${task.no}"
+                                data-block-idx="${bIdx}">
+                                ${showDurationInside ? `<span class="text-[10px] font-semibold text-white/95 truncate select-none">${dur}h</span>` : ''}
+                            </div>
+                        `;
+                    }).join('');
+                }
+
+                html += `
+                    <div class="flex border-b border-slate-100 hover:bg-indigo-50/30 transition-colors group">
+                        <div class="w-[410px] shrink-0 sticky left-0 z-20 ${rowBg} group-hover:bg-indigo-50/40 border-r border-slate-200 flex items-center text-xs transition-colors">
+                            <div class="w-9 text-center font-semibold text-slate-400 py-2.5 border-r border-slate-100 shrink-0">${task.no}</div>
+                            <div class="flex-1 px-3 py-2 text-slate-800 font-medium leading-snug border-r border-slate-100" title="${task.activity}">
+                                ${task.activity}
+                                ${totalHrs > 0 ? `<span class="ml-1.5 text-[10px] font-normal text-slate-400">(${totalHrs}h)</span>` : ''}
+                            </div>
+                            <div class="w-[74px] px-1.5 py-2 flex justify-center border-r border-slate-100 shrink-0">
+                                <span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold border"
+                                    style="background:${st.light}; color:${st.text}; border-color:${st.border};">
+                                    ${task.trade}
+                                </span>
+                            </div>
+                            <div class="w-12 text-center font-semibold text-slate-700 py-2 shrink-0">${task.manpower}</div>
+                        </div>
+                        <div class="flex-1 relative min-h-[38px]">
+                            <div class="absolute inset-0 grid" style="grid-template-columns: repeat(${TOTAL_SLOTS}, minmax(0, 1fr));">
+                                ${gridBg}
+                            </div>
+                            ${barsHtml}
+                        </div>
+                    </div>
+                `;
+            });
+
+            // --- MANPOWER HISTOGRAM FOOTER ROW ---
+            html += `
+                <div class="flex bg-slate-50 border-t-2 border-slate-200">
+                    <div class="w-[410px] shrink-0 sticky left-0 z-20 bg-slate-100 border-r border-slate-200 px-3 py-3 flex items-center justify-between">
+                        <div>
+                            <div class="text-xs font-bold text-slate-800">Concurrent Manpower Load</div>
+                            <div class="text-[10px] text-slate-500">Total personnel per 2-hour slot</div>
+                        </div>
+                        <div class="text-right">
+                            <span class="inline-flex items-center px-2 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-[11px] font-bold">
+                                Peak: ${maxCrew}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="flex-1 grid items-end h-[64px] px-0 pt-2 pb-1" style="grid-template-columns: repeat(${TOTAL_SLOTS}, minmax(0, 1fr));">
+                        ${manpowerProfile.map((slot, idx) => {
+                            const pct = slot.total > 0 ? Math.max(12, Math.round((slot.total / maxCrew) * 100)) : 0;
+                            const isDayEnd = (idx + 1) % SLOTS_PER_DAY === 0 && idx < TOTAL_SLOTS - 1;
+                            const barColor = slot.total >= 8
+                                ? 'bg-rose-500'
+                                : slot.total >= 5
+                                    ? 'bg-amber-500'
+                                    : slot.total > 0
+                                        ? 'bg-indigo-500'
+                                        : 'bg-transparent';
+                            return `
+                                <div class="mp-slot h-full flex flex-col justify-end items-center px-[1px] cursor-pointer ${isDayEnd ? 'border-r border-slate-200' : 'border-r border-slate-100/80'}"
+                                    data-slot-idx="${idx}">
+                                    ${slot.total > 0 ? `<span class="text-[8px] font-bold text-slate-600 leading-none mb-0.5 select-none">${slot.total}</span>` : ''}
+                                    <div class="w-full rounded-t-sm transition-all ${barColor}" style="height: ${pct}%;"></div>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+
+            // Attach interactive tooltip listeners to task bars
+            container.querySelectorAll('.gantt-bar').forEach(barEl => {
+                const taskNo = Number(barEl.dataset.taskNo);
+                const blockIdx = Number(barEl.dataset.blockIdx);
+                const task = TASKS.find(t => t.no === taskNo);
+                const block = task.blocks[blockIdx];
+                const dayObj = DAYS.find(d => d.date === block.day);
+
+                barEl.addEventListener('mouseenter', e => {
+                    showTooltip(e, `#${task.no} — ${task.activity}`, [
+                        `<span class="text-slate-400">This Block:</span> ${dayObj.dow} ${dayObj.label}, ${fmtHour(block.start)}–${fmtHour(block.end)} (${block.end - block.start}h)`,
+                        `<span class="text-slate-400">Full Schedule:</span> ${task.scheduleText}`,
+                        `<span class="text-slate-400">Trade:</span> ${task.trade} &nbsp;&bull;&nbsp; <span class="text-slate-400">Manpower:</span> ${task.manpower}`
+                    ]);
+                });
+                barEl.addEventListener('mousemove', moveTooltip);
+                barEl.addEventListener('mouseleave', hideTooltip);
+            });
+
+            // Attach interactive tooltip listeners to manpower slots
+            container.querySelectorAll('.mp-slot').forEach(slotEl => {
+                const idx = Number(slotEl.dataset.slotIdx);
+                const slot = manpowerProfile[idx];
+                if (slot.total === 0) return;
+
+                slotEl.addEventListener('mouseenter', e => {
+                    showTooltip(e, `${slot.dayLabel}, ${fmtHour(slot.startH)}–${fmtHour(slot.endH)}`, [
+                        `<span class="text-slate-400">Total Crew On Site:</span> <strong class="text-white">${slot.total}</strong>`,
+                        `<span class="text-slate-400">Active Tasks:</span> ${slot.activeTasks.join(', ')}`
+                    ]);
+                });
+                slotEl.addEventListener('mousemove', moveTooltip);
+                slotEl.addEventListener('mouseleave', hideTooltip);
+            });
+        }
+
+        /**
+         * Shows a temporary toast notification
+         */
+        function showToast(message) {
+            const toast = document.getElementById('statusToast');
+            document.getElementById('statusToastMsg').textContent = message;
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+        }
+
+        /**
+         * =====================================================================
+         * HIGH-RESOLUTION PNG GRAPHIC EXPORTER
+         * =====================================================================
+         * Renders a clean, presentation-ready 2x DPI Gantt chart directly onto
+         * an offscreen HTML5 Canvas so it downloads reliably anywhere.
+         */
+        function exportGanttToPng() {
+            try {
+                const scale = 2; // High-DPI crispness
+                const W = 1860;
+                const padX = 32;
+                const headerH = 104;
+                const tableHeadH = 54;
+                const rowH = 36;
+                const mpRowH = 74;
+                const footerH = 44;
+
+                const visibleTasks = activeTradeFilter === 'ALL_TRADES'
+                    ? TASKS
+                    : TASKS.filter(t => t.trade === activeTradeFilter);
+
+                const H = headerH + tableHeadH + visibleTasks.length * rowH + mpRowH + footerH;
+
+                const canvas = document.createElement('canvas');
+                canvas.width = W * scale;
+                canvas.height = H * scale;
+                const ctx = canvas.getContext('2d');
+                ctx.scale(scale, scale);
+
+                // Helper for rounded rectangles
+                function roundRect(x, y, w, h, r) {
+                    ctx.beginPath();
+                    ctx.moveTo(x + r, y);
+                    ctx.arcTo(x + w, y, x + w, y + h, r);
+                    ctx.arcTo(x + w, y + h, x, y + h, r);
+                    ctx.arcTo(x, y + h, x, y, r);
+                    ctx.arcTo(x, y, x + w, y, r);
+                    ctx.closePath();
+                }
+
+                // Background
+                ctx.fillStyle = '#ffffff';
+                ctx.fillRect(0, 0, W, H);
+
+                // Title Header
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '700 22px Inter, Arial, sans-serif';
+                ctx.fillText('Robot Cell Installation & Commissioning Schedule — December 2026', padX, 38);
+
+                ctx.fillStyle = '#64748b';
+                ctx.font = '400 13px Inter, Arial, sans-serif';
+                ctx.fillText('19–27 December 2026  •  Working Window 08:00–22:00 (2-hour grid)  •  All 21 Activities', padX, 58);
+
+                // Trade Legend inside Header
+                let lx = padX;
+                const ly = 74;
+                ctx.font = '600 11px Inter, Arial, sans-serif';
+                Object.keys(TRADE_STYLES).forEach(key => {
+                    const st = TRADE_STYLES[key];
+                    roundRect(lx, ly, 12, 12, 3);
+                    ctx.fillStyle = st.bg;
+                    ctx.fill();
+                    ctx.fillStyle = '#334155';
+                    ctx.fillText(key, lx + 17, ly + 10);
+                    lx += ctx.measureText(key).width + 34;
+                });
+
+                // Column layout
+                const colNoW = 38;
+                const colActW = 430;
+                const colTradeW = 74;
+                const colCrewW = 48;
+                const leftW = colNoW + colActW + colTradeW + colCrewW;
+                const chartX = padX + leftW;
+                const chartW = W - padX * 2 - leftW;
+                const slotW = chartW / TOTAL_SLOTS;
+                const dayW = chartW / DAYS.length;
+
+                const topY = headerH;
+
+                // Table Header Background
+                ctx.fillStyle = '#f1f5f9';
+                ctx.fillRect(padX, topY, W - padX * 2, tableHeadH);
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(padX, topY, W - padX * 2, tableHeadH);
+
+                // Left Header Titles
+                ctx.fillStyle = '#475569';
+                ctx.font = '700 11px Inter, Arial, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('#', padX + colNoW / 2, topY + 31);
+                ctx.textAlign = 'left';
+                ctx.fillText('ACTIVITY', padX + colNoW + 10, topY + 31);
+                ctx.textAlign = 'center';
+                ctx.fillText('TRADE', padX + colNoW + colActW + colTradeW / 2, topY + 31);
+                ctx.fillText('CREW', padX + colNoW + colActW + colTradeW + colCrewW / 2, topY + 31);
+
+                // Day Headers & 2h ticks
+                DAYS.forEach((d, dIdx) => {
+                    const dx = chartX + dIdx * dayW;
+                    if (d.dow === 'Sun' || d.dow === 'Sat') {
+                        ctx.fillStyle = '#eef2ff';
+                        ctx.fillRect(dx, topY, dayW, 34);
+                    }
+                    ctx.strokeStyle = '#cbd5e1';
+                    ctx.beginPath();
+                    ctx.moveTo(dx, topY);
+                    ctx.lineTo(dx, topY + tableHeadH);
+                    ctx.stroke();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = '700 12px Inter, Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(d.label, dx + dayW / 2, topY + 15);
+
+                    ctx.fillStyle = (d.dow === 'Sun' || d.dow === 'Sat') ? '#4f46e5' : '#64748b';
+                    ctx.font = '500 10px Inter, Arial, sans-serif';
+                    ctx.fillText(d.dow, dx + dayW / 2, topY + 29);
+
+                    // Sub-tick labels
+                    ctx.fillStyle = '#94a3b8';
+                    ctx.font = '500 9px Inter, Arial, sans-serif';
+                    for (let s = 0; s < SLOTS_PER_DAY; s++) {
+                        const h = DAY_START_HOUR + s * SLOT_HOURS;
+                        if (h === 8 || h === 14 || h === 20) {
+                            ctx.fillText(String(h).padStart(2, '0'), dx + s * slotW + slotW / 2, topY + 48);
+                        }
+                    }
+                });
+
+                // Divider between day names and hours
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.beginPath();
+                ctx.moveTo(chartX, topY + 34);
+                ctx.lineTo(W - padX, topY + 34);
+                ctx.stroke();
+
+                // Rows
+                visibleTasks.forEach((task, rIdx) => {
+                    const ry = topY + tableHeadH + rIdx * rowH;
+                    const st = TRADE_STYLES[task.trade] || TRADE_STYLES['P/R'];
+
+                    // Alternating row bg
+                    ctx.fillStyle = rIdx % 2 === 0 ? '#ffffff' : '#f8fafc';
+                    ctx.fillRect(padX, ry, W - padX * 2, rowH);
+
+                    // Weekend tint & vertical gridlines
+                    for (let s = 0; s < TOTAL_SLOTS; s++) {
+                        const sx = chartX + s * slotW;
+                        const dIdx = Math.floor(s / SLOTS_PER_DAY);
+                        if (DAYS[dIdx].dow === 'Sun' || DAYS[dIdx].dow === 'Sat') {
+                            ctx.fillStyle = 'rgba(238, 242, 255, 0.45)';
+                            ctx.fillRect(sx, ry, slotW, rowH);
+                        }
+                        ctx.strokeStyle = s % SLOTS_PER_DAY === 0 ? '#cbd5e1' : '#f1f5f9';
+                        ctx.beginPath();
+                        ctx.moveTo(sx, ry);
+                        ctx.lineTo(sx, ry + rowH);
+                        ctx.stroke();
+                    }
+
+                    // Row bottom border
+                    ctx.strokeStyle = '#e2e8f0';
+                    ctx.beginPath();
+                    ctx.moveTo(padX, ry + rowH);
+                    ctx.lineTo(W - padX, ry + rowH);
+                    ctx.stroke();
+
+                    // No.
+                    ctx.fillStyle = '#64748b';
+                    ctx.font = '600 11px Inter, Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(String(task.no), padX + colNoW / 2, ry + 22);
+
+                    // Activity text (truncate cleanly if long)
+                    ctx.fillStyle = '#1e293b';
+                    ctx.font = '500 11px Inter, Arial, sans-serif';
+                    ctx.textAlign = 'left';
+                    let label = task.activity;
+                    const maxTextW = colActW - 18;
+                    while (ctx.measureText(label).width > maxTextW && label.length > 10) {
+                        label = label.slice(0, -2) + '…';
+                    }
+                    ctx.fillText(label, padX + colNoW + 10, ry + 22);
+
+                    // Trade pill
+                    const pillW = 60;
+                    const pillH = 20;
+                    const pillX = padX + colNoW + colActW + (colTradeW - pillW) / 2;
+                    const pillY = ry + (rowH - pillH) / 2;
+                    roundRect(pillX, pillY, pillW, pillH, 5);
+                    ctx.fillStyle = st.light;
+                    ctx.fill();
+                    ctx.strokeStyle = st.border;
+                    ctx.stroke();
+                    ctx.fillStyle = st.text;
+                    ctx.font = '700 10px Inter, Arial, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText(task.trade, pillX + pillW / 2, pillY + 13.5);
+
+                    // Crew
+                    ctx.fillStyle = '#334155';
+                    ctx.font = '600 11px Inter, Arial, sans-serif';
+                    ctx.fillText(String(task.manpower), padX + colNoW + colActW + colTradeW + colCrewW / 2, ry + 22);
+
+                    // Bars or Unscheduled badge
+                    if (task.blocks.length === 0) {
+                        ctx.save();
+                        ctx.setLineDash([4, 4]);
+                        roundRect(chartX + 10, ry + 6, chartW - 20, rowH - 12, 6);
+                        ctx.fillStyle = '#f1f5f9';
+                        ctx.fill();
+                        ctx.strokeStyle = '#cbd5e1';
+                        ctx.stroke();
+                        ctx.restore();
+
+                        ctx.fillStyle = '#64748b';
+                        ctx.font = '500 11px Inter, Arial, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText('No time block shown (TBD / Unscheduled)', chartX + chartW / 2, ry + 22);
+                    } else {
+                        task.blocks.forEach(b => {
+                            const s0 = toSlotIndex(b.day, b.start);
+                            const s1 = toSlotIndex(b.day, b.end);
+                            const bx = chartX + s0 * slotW + 1.5;
+                            const bw = (s1 - s0) * slotW - 3;
+                            const by = ry + 6;
+                            const bh = rowH - 12;
+
+                            roundRect(bx, by, bw, bh, 5);
+                            ctx.fillStyle = st.bg;
+                            ctx.fill();
+
+                            const dur = b.end - b.start;
+                            if (dur >= 4) {
+                                ctx.fillStyle = '#ffffff';
+                                ctx.font = '600 10px Inter, Arial, sans-serif';
+                                ctx.textAlign = 'center';
+                                ctx.fillText(`${dur}h`, bx + bw / 2, by + 15.5);
+                            }
+                        });
+                    }
+                });
+
+                // Manpower Histogram Row
+                const mpY = topY + tableHeadH + visibleTasks.length * rowH;
+                const profile = computeManpowerProfile(visibleTasks);
+                const maxCrew = Math.max(1, ...profile.map(s => s.total));
+
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(padX, mpY, W - padX * 2, mpRowH);
+                ctx.strokeStyle = '#94a3b8';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(padX, mpY);
+                ctx.lineTo(W - padX, mpY);
+                ctx.stroke();
+
+                ctx.fillStyle = '#0f172a';
+                ctx.font = '700 12px Inter, Arial, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('Concurrent Manpower Load', padX + 12, mpY + 32);
+                ctx.fillStyle = '#64748b';
+                ctx.font = '400 11px Inter, Arial, sans-serif';
+                ctx.fillText(`Personnel per 2-hour slot (Peak: ${maxCrew})`, padX + 12, mpY + 49);
+
+                profile.forEach((slot, idx) => {
+                    const sx = chartX + idx * slotW;
+                    ctx.strokeStyle = idx % SLOTS_PER_DAY === 0 ? '#cbd5e1' : '#f1f5f9';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(sx, mpY);
+                    ctx.lineTo(sx, mpY + mpRowH);
+                    ctx.stroke();
+
+                    if (slot.total > 0) {
+                        const maxBarH = mpRowH - 22;
+                        const bh = Math.max(6, (slot.total / maxCrew) * maxBarH);
+                        const bx = sx + 2;
+                        const bw = slotW - 4;
+                        const by = mpY + mpRowH - bh - 4;
+
+                        ctx.fillStyle = slot.total >= 8 ? '#f43f5e' : slot.total >= 5 ? '#f59e0b' : '#6366f1';
+                        roundRect(bx, by, bw, bh, 3);
+                        ctx.fill();
+
+                        ctx.fillStyle = '#334155';
+                        ctx.font = '700 9px Inter, Arial, sans-serif';
+                        ctx.textAlign = 'center';
+                        ctx.fillText(String(slot.total), sx + slotW / 2, by - 3);
+                    }
+                });
+
+                // Outer border
+                ctx.strokeStyle = '#cbd5e1';
+                ctx.lineWidth = 1;
+                ctx.strokeRect(padX, topY, W - padX * 2, tableHeadH + visibleTasks.length * rowH + mpRowH);
+
+                // Footer note
+                ctx.fillStyle = '#94a3b8';
+                ctx.font = '400 11px Inter, Arial, sans-serif';
+                ctx.textAlign = 'left';
+                ctx.fillText('Generated December 2026 Schedule Graphic • Daily window 08:00–22:00', padX, H - 16);
+
+                // Trigger download
+                const link = document.createElement('a');
+                link.download = 'december-2026-installation-schedule.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+                showToast('Downloaded high-resolution PNG graphic!');
+            } catch (err) {
+                console.error(err);
+                showToast('Could not export PNG. Try Print / PDF instead.');
+            }
+        }
+
+        // Initialize UI on load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderKPIs();
+            renderTradeFilters();
+            renderGantt();
+
+            document.getElementById('btnDownloadPng').addEventListener('click', exportGanttToPng);
+            document.getElementById('btnPrint').addEventListener('click', () => window.print());
+        });
+    </script>
+</body>
+</html>
